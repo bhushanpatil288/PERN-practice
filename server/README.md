@@ -14,7 +14,25 @@ BASE: `/todos`
 ### Common response body
 ```
 {
-  message: ########
-  data: []  // contains changed data
+  statusCode = Numeric,
+  data: can be List or Object,  // contains changed data
+  message: String,
+  success: Boolean
+}
+```
+
+Example response for
+`GET /todos/7`
+```
+{
+    "statusCode": 200,
+    "data": [
+        {
+            "id": 7,
+            "description": "775 Everette Crest"
+        }
+    ],
+    "message": "Todo fetched",
+    "success": true
 }
 ```

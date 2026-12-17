@@ -1,0 +1,22 @@
+const ApiError = require("../utils/ApiError.js");
+
+const errorHandler = (err, req, res, next) => {
+  let error = err;
+
+  if (!(err instanceof ApiError)) {
+    const statusCode = error.statusCode;
+
+    const message = err.message || "Something went wrong";
+    error = new ApiError(statusCode, message, error?.errors || [], err.stack);
+  }
+
+  const response = {
+    ...error,
+    message: error.message,
+    ...(process.env.NODE_ENV === 'development' ? { stack: error.stack } : {})
+  }
+
+  return res.status(error.statusCode).json(response);
+}
+
+module.exports = errorHandler;

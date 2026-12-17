@@ -1,47 +1,28 @@
 const todoServices = require("../services/todoServices.js");
 const ApiResponse = require("../utils/ApiResponse.js");
+const asyncHandler = require("../utils/asyncHandler.js");
 
-exports.createTodo = async (req, res) => {
-  try {
-    const newTodo = await todoServices.createTodo(req);
-    res.status(201).json(new ApiResponse(201, newTodo.rows[0], "New todo added"));
-  } catch (err) {
-    console.error(err.message);
-  }
-}
+exports.createTodo = asyncHandler(async (req, res) => {
+  const newTodo = await todoServices.createTodo(req);
+  res.status(201).json(new ApiResponse(201, newTodo.rows[0], "New todo added"));
+})
 
-exports.getAllTodos = async (req, res) => {
-  try {
-    let allTodos = await todoServices.getAllTodos();
-    res.status(200).json(new ApiResponse(200, allTodos.rows, "Todos fetched"));
-  } catch (err) {
-    console.error(err.message);
-  }
-}
+exports.getAllTodos = asyncHandler(async (req, res) => {
+  let allTodos = await todoServices.getAllTodos();
+  res.status(200).json(new ApiResponse(200, allTodos.rows, "Todos fetched"));
+})
 
-exports.getTodo = async (req, res) => {
-  try {
-    const todo = await todoServices.getTodo(req);
-    res.status(200).json(new ApiResponse(200, todo.rows, "Todo fetched"));
-  } catch (err) {
-    console.error(err.message);
-  }
-}
+exports.getTodo = asyncHandler(async (req, res) => {
+  const todo = await todoServices.getTodo(req);
+  res.status(200).json(new ApiResponse(200, todo.rows, "Todo fetched"));
+})
 
-exports.updateTodo = async (req, res) => {
-  try {
-    const result = await todoServices.updateTodo(req);
-    res.status(200).json(new ApiResponse(200, result.rows[0], "Todo is updated"));
-  } catch (err) {
-    console.error(err.message);
-  }
-}
+exports.updateTodo = asyncHandler(async (req, res) => {
+  const result = await todoServices.updateTodo(req);
+  res.status(200).json(new ApiResponse(200, result.rows[0], "Todo is updated"));
+})
 
-exports.deleteTodo = async (req, res) => {
-  try {
-    const result = await todoServices.deleteTodo(req);
-    res.status(200).json(new ApiResponse(200, result.rows[0], "Todo deleted successfully"));
-  } catch (err) {
-    console.error(err.message);
-  }
-}
+exports.deleteTodo = asyncHandler(async (req, res) => {
+  const result = await todoServices.deleteTodo(req);
+  res.status(200).json(new ApiResponse(200, result.rows[0], "Todo deleted successfully"));
+})

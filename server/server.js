@@ -10,6 +10,8 @@ app.use(express.json());
 
 app.use("/", require("./routes"));
 
+app.use(require("./middlewares/error.middleware.js"));
+
 app.listen(process.env.PORT, () => {
   console.log(`Listening on PORT: ${process.env.PORT}`);
 })
